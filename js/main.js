@@ -99,10 +99,21 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('#profile-image').forEach(img => { img.src = profile.image; });
     }
 
-    // Renders a mix of paragraph strings and inline media items ({ image, alt }).
+    // Renders a mix of paragraph strings and inline media items ({ image, alt } or { code, file }).
+    // `code` is pre-highlighted HTML (one string per line), shown in an editor-style block.
     function renderRichText(items) {
         if (!items) return '';
         return items.map(item => {
+            if (item && typeof item === 'object' && item.code) {
+                const lines = [].concat(item.code).map((l, i) =>
+                    `<span class="ln">${i + 1}</span><span class="src">${l}</span>`).join('\n');
+                return `<figure class="code-block">
+                    <figcaption><span class="dots"><i></i><i></i><i></i></span>${item.file || ''}</figcaption>
+                    <pre><code>${lines}</code></pre></figure>`;
+            }
+            if (item && typeof item === 'object' && item.quote) {
+                return `<blockquote class="bio-quote"><p>${item.quote}</p><span class="by">${item.by || ''}</span></blockquote>`;
+            }
             if (item && typeof item === 'object' && item.image) {
                 return `<img src="${item.image}" alt="${item.alt || ''}" class="bio-media" loading="lazy">`;
             }
