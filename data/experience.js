@@ -1,8 +1,26 @@
 window.portfolioData = Object.assign(window.portfolioData || {}, {
+    // Organisations shown on the Experience page. Each entry's "org" key points here.
+    // To show a logo instead of the name: put the file in img/logos/ and set "logo" to its path
+    // (e.g. "img/logos/iit-delhi.svg"). While "logo" is empty, the name is shown at the right end instead.
+    // An experience entry's optional "url" makes its logo a link to that department / lab / company site
+    // (leave it out for no link). A role's "url" links its team line.
+    "organizations": {
+        "iitd":     { "name": "IIT Delhi",             "logo": "img/logos/iitd.png" },
+        "iisc":     { "name": "IISc Bangalore",        "logo": "img/logos/iisc.png" },
+        "iitgn":    { "name": "IIT Gandhinagar",       "logo": "img/logos/iitgn.png" },
+        "iitkgp":   { "name": "IIT Kharagpur",         "logo": "img/logos/iitkgp.png" },
+        "ssb":      { "name": "S.S.B. Digital",        "logo": "img/logos/ssb.png" },
+        "physioai": { "name": "PhysioAI.Care",         "logo": "" },
+        "jio":      { "name": "Jio Platforms Limited", "logo": "img/logos/jio.svg" },
+        "pdeu":     { "name": "Pandit Deendayal Energy University", "logo": "img/logos/pdeu.png" },
+        "kvs":      { "name": "Kendriya Vidyalaya",    "logo": "img/logos/kvs.svg" }
+    },
     "experience": {
         "research": [
             {
                 "title": "Intelligent Robotic Teammate (IRT) Lab — IIT Delhi",
+                "org": "iitd",
+                "url": "https://scai.iitd.ac.in/",
                 "advisors": [
                     { "name": "Prof. Souvik Chakraborty", "link": "https://www.csccm.in/our-team" },
                     { "name": "Prof. Rohan Paul", "link": "https://www.cse.iitd.ac.in/~rohanpaul/" }
@@ -17,6 +35,8 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
             },
             {
                 "title": "DREAM:Lab (Computational and Data Sciences) — IISc Bangalore",
+                "org": "iisc",
+                "url": "https://cds.iisc.ac.in/",
                 "advisors": [
                     { "name": "Prof. Yogesh Simmhan", "link": "https://cds.iisc.ac.in/faculty/simmhan/" }
                 ],
@@ -30,6 +50,7 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
             },
             {
                 "title": "Robotics Lab — IIT Gandhinagar",
+                "org": "iitgn",
                 "advisors": [
                     { "name": "Prof. Harish P. M.", "link": "https://iitgn.ac.in/faculty/me/6-harish" }
                 ],
@@ -43,6 +64,8 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
             },
             {
                 "title": "VISTA Lab (RBCCPS) — IISc Bangalore",
+                "org": "iisc",
+                "url": "https://www.rbccps.org/",
                 "advisors": [
                     { "name": "Prof. Punit Rathore", "link": "https://www.vistalabiisc.com/P_portfolio/" }
                 ],
@@ -56,6 +79,8 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
             },
             {
                 "title": "Speech Lab (ATDC) — IIT Kharagpur",
+                "org": "iitkgp",
+                "url": "https://www.iitkgp.ac.in/department/AT/",
                 "advisors": [
                     { "name": "Prof. Shyamal Kumar Das Mandal", "link": "https://www.iitkgp.ac.in/department/AT/faculty/at-sdasmandal" }
                 ],
@@ -71,6 +96,8 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
         "industry": [
             {
                 "title": "S.S.B. Digital",
+                "org": "ssb",
+                "url": "https://ssbdigital.in/",
                 "team": "R&D Team",
                 "period": "Apr 2024 — Apr 2025",
                 "description": "Built data-driven document processing and automation solutions that reduced manual effort in deployments.",
@@ -81,12 +108,15 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
             },
             {
                 "title": "Computer Vision Intern — PhysioAI.Care",
+                "org": "physioai",
                 "team": "Product & Research",
                 "period": "Dec 2023 — Feb 2024",
                 "description": "Optimized posture-detection pipelines and developed low-latency inference endpoints for telephysiotherapy."
             },
             {
                 "title": "R&D Intern — Jio Platforms Limited",
+                "org": "jio",
+                "url": "https://www.jio.com/",
                 "team": "3D Computer Vision Team",
                 "period": "Jun 2023 — Aug 2023",
                 "description": "Implemented skinning & rigging prototypes for 3D animation pipelines used in metaverse features."
@@ -95,17 +125,21 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
         "voluntary": [
             {
                 "title": "Teaching Assistant",
+                "org": "iitd",
+                "url": "https://home.iitd.ac.in/",
                 "period": "Sem-1 2026-27 — Sem-2 2025-26",
                 "roles": [
                     {
                         "title": "AIL7025: Introduction to Artificial Intelligence",
                         "team": "Yardi School of Artificial Intelligence, IIT Delhi",
+                        "url": "https://scai.iitd.ac.in/",
                         "period": "Sem-1 2026-27",
                         "description": "Assisting Prof. Rohan Paul with tutorials, grading, and student support for the introductory AI course."
                     },
                     {
                         "title": "APL405: Machine Learning for Mechanics",
                         "team": "Dept. of Applied Mechanics, IIT Delhi",
+                        "url": "https://am.iitd.ac.in/",
                         "period": "Sem-2 2025-26",
                         "description": "Assisting Prof. Arpit Agrawal with tutorials, grading, and student support for the course."
                     }

@@ -1,6 +1,14 @@
 window.portfolioData = Object.assign(window.portfolioData || {}, {
     "publications": [
         {
+            "title": "Temporal Grounding as Program Execution: Agentic Neurosymbolic AI for Reasoning and Robot Manipulation",
+            "link": "",
+            "type": "CONFERENCE",
+            "category": "Conference",
+            "authors": "Kunal Kumar Sahoo, Riya Arora, Niveditha Narendranath, Aman Tambi, Sandeep S. Zachariah, Souvik Chakraborty, and Rohan Paul",
+            "venue": "Under preparation"
+        },
+        {
             "title": "Pagoda: An Energy and Time Roofline Study for DNN Workloads on Edge Accelerators",
             "link": "https://arxiv.org/abs/2509.20189",
             "type": "CONFERENCE",
