@@ -12,22 +12,18 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
             "I am glad to talk about Physical AI, robot planning, Vision-Language-Action models, and grounding foundation models in real hardware."
         ],
         "bio": [
-            { "file": "hello.c", "code": ["<span class='tk-fn'>printf</span><span class='tk-p'>(</span><span class='tk-str'>\"Hello, World!</span><span class='tk-esc'>\\n</span><span class='tk-str'>\"</span><span class='tk-p'>);</span>"] },
-            "I am Kunal. I have spent most of my time in Gandhinagar, and some wonderful times at Kharagpur, Bengaluru, and now New Delhi.",
+            "<span class='hello'><span class='tk-fn'>printf</span><span class='tk-p'>(</span><span class='tk-str'>\"Hello, World!</span><span class='tk-esc'>\\n</span><span class='tk-str'>\"</span><span class='tk-p'>);</span></span>I am Kunal. I have spent most of my time in Gandhinagar, and some wonderful times at Kharagpur, Bengaluru, and now New Delhi.",
             "I came to robotics through the Iron Man movie, in the scene below, although I did not take it seriously in school or during my undergrad. The goal I keep in mind is robust and reliable machines as partners to people. Computer science and robotics are just the tools I picked up along the way; what I enjoy is science in general.",
             { "image": "media/motiv.gif", "alt": "A robot arm in the Iron Man movie bringing Tony Stark the arc reactor" },
-            "People often ask me why research. A line I like is from Richard Feynman, speaking to Caltech's graduating class:",
-            { "quote": "&ldquo;The first principle is that you must not fool yourself&mdash;and you are the easiest person to fool. So you have to be very careful about that. After you&rsquo;ve not fooled yourself, it&rsquo;s easy not to fool other scientists. You just have to be honest in a conventional way after that.&rdquo;", "by": "Richard Feynman, &ldquo;Cargo Cult Science&rdquo;, Caltech commencement address (1974)" },
-            "To me, research is the ability to ask interesting questions and then go find the answers to them, and that is what keeps me coming back. In practice it means picking a question worth asking, figuring out an answer, and checking that it holds before moving on. There is no secret sauce for getting started: fool around, poke at things, and see what happens. As Feynman says earlier in the same talk, the oldest way to separate good ideas from bad ones is to try one and see if it worked. The checking is where I try not to fool myself. So: fool around, but try not to fool yourself. The graph below is a rough picture of how it usually feels: figuring it out stays flat for a long time, and then, once in a while, it does not.",
-            { "image": "media/fafo.gif", "alt": "Animated hand-drawn graph: figuring it out stays flat while fooling around (what does this do? nothing works.), then spikes (ohhh.) and keeps rising (now I know.)" },
+            "I would love to say there was a grand plan, but it looks more like a series of detours that only became a path once I turned around and looked at them. I mostly find out what I like by wandering into it, and so far the wandering has been a surprisingly good guide.",
+            "Along the way I have found that I learn best by building things. Making something small, seeing how it behaves, and slowly working out why it does not do quite what I expected has taught me more than reading about it, and it is a pleasant way to spend an afternoon.",
             "Outside research I star-gaze, solve analytical puzzles, and read comics and speculative fiction. I started playing the conga in high school out of curiosity, though I do not play anymore. I would be glad to hear from collaborators and from curious people who enjoy a good conversation; my email is in the footer of this page."
         ],
         "areas_of_interest": [
-            "Physical AI",
-            "Spatio-Temporal Reasoning",
-            "Robot Planning",
+            "Robot Learning",
             "World Models",
             "Reinforcement Learning",
+            "Reasoning & Planning",
             "Generative Modeling"
         ],
         "image": "img/aiz258459_kunalkumarsahoo.jpeg"

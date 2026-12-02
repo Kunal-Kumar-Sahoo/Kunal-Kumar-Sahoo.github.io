@@ -1,0 +1,20 @@
+Organisation logos used on the Experience page. All are trademarks of their respective owners and are
+shown only to identify the organisation. Files were taken from each organisation's own website unless noted.
+
+jio.svg     Jio. Public-domain text logo from Wikimedia Commons ("Reliance Jio Logo (October 2015).svg").
+iitd.png    IIT Delhi emblem. https://home.iitd.ac.in/images/preloaders/logo.png
+iisc.png    IISc emblem (apple-touch icon). https://www.iisc.ac.in/wp-content/themes/iisc/images/favicon/apple-icon-180x180.png
+iitkgp.png  IIT Kharagpur emblem, cropped from the full logo. https://www.iitkgp.ac.in/assets/pages/images/logo.png
+ssb.png     S.S.B. Digital logo. https://ssbdigital.in/assets/logo.png
+iitgn.png   IIT Gandhinagar emblem, supplied by the site owner.
+
+Not yet available (shown as the organisation's name until a file is added in data/experience.js):
+  PhysioAI.Care (no official site found).
+
+Education logos (Bio page):
+pdeu.png    Pandit Deendayal Energy University seal, cropped from https://www.pdeu.ac.in/pdeu_new_logo.png
+kvs.svg     Kendriya Vidyalaya Sangathan emblem. https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2023/04/2023042118.svg (from kvs.gov.in)
+(IIT Delhi's education logo is iitd.png above.)
+
+Note: iisc.png, iitgn.png, pdeu.png and kvs.svg were trimmed to their visible artwork (cropping only, no recolouring;
+kvs.svg's viewBox was tightened) so every logo fills its box and aligns on the page.

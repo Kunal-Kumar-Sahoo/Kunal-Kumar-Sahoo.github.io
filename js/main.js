@@ -5,69 +5,88 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const data = window.portfolioData;
 
-    // ── SVG icons keyed by area of interest ─────────────────────────────
+    // ── Research-theme icons, keyed by theme label ──────────────────────
+    // One family: line art on a 32×32 grid, drawn at 32px (1:1) with a 1.5 stroke, round caps and
+    // joins, about 24 units of ink each. Outlines only, plus small solid dots (eyes, nodes, buttons).
+    // Two tones only, used the same way in every icon:
+    //   default stroke = accent blue (currentColor)  → the subject
+    //   class "ic-2"   = slate                       → its details and context
+    //   class "dot"    = small solid dot             (add "ic-2" for a slate one)
+    // lineIcon() gives every icon identical attributes; colours and size live in css/style.css.
+    const lineIcon = body =>
+        `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
+
     const ICONS = {
-                'Physical AI': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="5.5" width="14" height="12.5" rx="3.5"/>
-            <line x1="5" y1="11.5" x2="3.5" y2="11.5"/>
-            <line x1="19" y1="11.5" x2="20.5" y2="11.5"/>
-            <circle cx="9.3" cy="11" r="1.3" fill="currentColor" stroke="none"/>
-            <circle cx="14.7" cy="11" r="1.3" fill="currentColor" stroke="none"/>
-            <line x1="9.5" y1="15" x2="14.5" y2="15"/>
-            <line x1="12" y1="3" x2="12" y2="5.5"/>
-            <circle cx="12" cy="2.6" r="1.1" fill="currentColor" stroke="none"/>
-        </svg>`,
+        // A robot's face: head, antenna, ear panels, eyes and mouth.
+        'Robot Learning': lineIcon(`
+            <rect x="6" y="10" width="20" height="16" rx="4.5"/>
+            <path class="ic-2" d="M16 10V6.2M3.5 15.5v5M28.5 15.5v5M12.5 22h7"/>
+            <circle class="dot ic-2" cx="16" cy="4.6" r="1.7"/>
+            <circle class="dot" cx="12" cy="16.5" r="1.9"/>
+            <circle class="dot" cx="20" cy="16.5" r="1.9"/>`),
 
-        'Spatio-Temporal Reasoning': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="8"/>
-            <line x1="12" y1="4" x2="12" y2="12"/>
-            <line x1="12" y1="12" x2="16" y2="14"/>
-            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
-        </svg>`,
+        // The Earth: a globe with its continents.
+        'World Models': lineIcon(`
+            <circle class="ic-2" cx="16" cy="16" r="12.5"/>
+            <path d="M11.4 8.6c2-.9 4.2-.5 5 1 .6 1.2-.2 2.3-1.1 3.3-.9 1-.2 2 .4 3.1.7 1.3.5 2.5-.6 3.6-1 1-1.4 2.2-1 3.6-1.9-.5-3.2-1.9-3.6-3.8-.3-1.6-1.4-2.4-2-3.7-.8-1.7.2-3.4 1.6-4.2.5-.3.9-.7 1.3-.9z"/>
+            <path d="M19.2 8.4c1.9-.7 4-.2 5 1.2.8 1.2.1 2.3-.9 2.9-1 .6-1 1.5-1.9 2-1 .5-2.1-.1-2.3-1.2-.2-1 .4-1.5.3-2.4-.1-.8-.3-1.6.8-2.5z"/>
+            <path d="M21.6 17.6c1.2 0 2 .9 1.9 2-.1 1.2-1 2-2 1.9-1-.1-1.5-1-1.2-2 .3-1 .6-1.9 1.3-1.9z"/>`),
 
-        'Robot Planning': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.5 5 C7.8 5.2 8.4 8.2 6.6 10 C5.9 10.7 5.9 13.3 6.6 14 C8.4 15.8 7.8 18.8 9.5 19"/>
-            <path d="M14.5 5 C16.2 5.2 15.6 8.2 17.4 10 C18.1 10.7 18.1 13.3 17.4 14 C15.6 15.8 16.2 18.8 14.5 19"/>
-            <path d="M12 9.2 C12.2 11 12.9 11.6 14.6 12 C12.9 12.4 12.2 13 12 14.8 C11.8 13 11.1 12.4 9.4 12 C11.1 11.6 11.8 11 12 9.2 Z" fill="currentColor" stroke="none"/>
-        </svg>`,
+        // A game controller: reinforcement learning is learning by playing and being rewarded.
+        'Reinforcement Learning': lineIcon(`
+            <path d="M10 7.5h12a6.5 6.5 0 0 1 6.4 5.4l1.5 8.2a3.4 3.4 0 0 1-6.1 2.4L21 20.5H11l-2.8 3a3.4 3.4 0 0 1-6.1-2.4l1.5-8.2A6.5 6.5 0 0 1 10 7.5z"/>
+            <path class="ic-2" d="M10.2 11.8v5M7.7 14.3h5"/>
+            <circle class="dot ic-2" cx="21" cy="12.9" r="1.4"/>
+            <circle class="dot ic-2" cx="23.6" cy="15.7" r="1.4"/>`),
 
-        'World Models': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="8"/>
-            <path d="M4.8 9h14.4"/>
-            <path d="M4.8 15h14.4"/>
-            <path d="M12 4c2.1 2.2 3.2 5 3.2 8s-1.1 5.8-3.2 8"/>
-            <path d="M12 4c-2.1 2.2-3.2 5-3.2 8s1.1 5.8 3.2 8"/>
-        </svg>`,
+        // A light bulb: the idea at the end of reasoning and planning.
+        'Reasoning & Planning': lineIcon(`
+            <path d="M12.2 21.5V20C12.2 17.6 9 16.2 9 12.4a7 7 0 1 1 14 0c0 3.8-3.2 5.2-3.2 7.6v1.5"/>
+            <path d="M13.6 13.2 16 16l2.4-2.8M16 16v5"/>
+            <path class="ic-2" d="M12.8 24.5h6.4M14 27.5h4M16 2.2v1.6M6.7 5.2l1.1 1.1M25.3 5.2l-1.1 1.1M3.6 12.4H5.2M26.8 12.4h1.6"/>`),
 
-        'Reinforcement Learning': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="5" cy="12" r="3"/>
-            <rect x="15.5" y="8.7" width="6.5" height="6.6" rx="1.6"/>
-            <path d="M8.2 9.0 Q12 4.3 15.0 8.3"/>
-            <path d="M13.3 7.6 L15.0 8.3 L14.7 6.6"/>
-            <path d="M15.0 15.7 Q12 19.7 8.2 15.0"/>
-            <path d="M9.8 15.5 L8.2 15.0 L8.4 16.7"/>
-        </svg>`,
-
-        'Generative Modeling': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="4" y1="19" x2="21" y2="19"/>
-            <line x1="4" y1="19" x2="4" y2="4"/>
-            <path d="M5 18.5 C7 18.3 7.2 16.5 8.2 13.5 C9.2 10.5 10.4 7 12.3 7 C14.1 7 15.2 10.2 16.1 13.2 C17 16.1 18.2 18.2 20 18.5"/>
-            <path d="M5 18.5 C7.5 18.4 9 17.2 10.2 15.2 C11.4 13.2 12.8 10.2 14.2 9.2 C15.7 8.2 17.3 9.3 18.3 11.5 C19.2 13.5 19.5 16.2 20 18.5" stroke-dasharray="2.2 2"/>
-            <circle cx="12.3" cy="7" r="0.9" fill="currentColor" stroke="none"/>
-        </svg>`,
+        // A magic wand and sparkles: the generative symbol.
+        'Generative Modeling': lineIcon(`
+            <path class="ic-2" d="M5.5 26.5 15.2 16.8"/>
+            <path d="M20.5 4.7C21.63 9.87 21.63 9.87 26.8 11C21.63 12.13 21.63 12.13 20.5 17.3C19.37 12.13 19.37 12.13 14.2 11C19.37 9.87 19.37 9.87 20.5 4.7z"/>
+            <path d="M9 5.6C9.54 8.06 9.54 8.06 12 8.6C9.54 9.14 9.54 9.14 9 11.6C8.46 9.14 8.46 9.14 6 8.6C8.46 8.06 8.46 8.06 9 5.6z"/>
+            <path d="M25.5 20.6C26 22.9 26 22.9 28.3 23.4C26 23.9 26 23.9 25.5 26.2C25 23.9 25 23.9 22.7 23.4C25 22.9 25 22.9 25.5 20.6z"/>`),
     };
-    const DEFAULT_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="7"/>
-        <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
-    </svg>`;
 
-    // ── Render interests on every page ───────────────────────────────────
+    // The earlier drawings of two themes (in use now). ICON_STYLE below picks, per theme, between these ('classic')
+    // and the controller / wand drawings in ICONS ('new').
+    //   Reinforcement Learning: agent and environment joined by a feedback loop.
+    //   Generative Modeling:    a simple noise distribution carried onto a two-mode data distribution.
+    const CLASSIC_ICONS = {
+        'Reinforcement Learning': lineIcon(`
+            <circle cx="7.5" cy="16" r="3.8"/>
+            <rect class="ic-2" x="20" y="12" width="8" height="8" rx="2"/>
+            <path d="M7.5 12.2C7.5 3.5 24 3.5 24 10.2M22 7.9l2 2.3 2-2.3"/>
+            <path d="M24 20c0 8.5-16.5 8.5-16.5 1.8M5.5 24.1l2-2.3 2 2.3"/>`),
+        'Generative Modeling': lineIcon(`
+            <path class="ic-2" d="M4 27h24"/>
+            <path class="ic-2" d="M4.5 27C7.5 27 7.5 13.5 10 13.5S12.5 27 15.5 27"/>
+            <path d="M17 27C18.5 27 18.5 13.5 20.5 13.5c1.6 0 1.6 7 2.6 7s1-7 2.6-7c1.7 0 1.7 13.5 3.7 13.5"/>
+            <path d="M9.5 9.5C13 3.5 21 3.5 24 9M24.4 5.8 24 9l-2.9-1.4"/>`),
+    };
+    const ICON_STYLE = { 'Reinforcement Learning': 'classic', 'Generative Modeling': 'classic' };   // 'new' (controller, wand) | 'classic' (loop, distributions)
+
+    const DEFAULT_ICON = lineIcon(`<circle cx="16" cy="16" r="9"/><circle class="dot" cx="16" cy="16" r="2.4"/>`);
+    const iconFor = area =>
+        (ICON_STYLE[area] === 'classic' && CLASSIC_ICONS[area]) || ICONS[area] || DEFAULT_ICON;
+
+    // ── Render research themes on every page: line icon above a two-line label ──
+    // The label breaks after its first word, so every cell has the same shape and stays narrow.
     const interestsCt = document.getElementById('hero-interests');
     if (interestsCt) {
         data.profile.areas_of_interest.forEach(area => {
             const thread = document.createElement('div');
             thread.className = 'thread';
-            thread.innerHTML = `<span class="tile">${ICONS[area] || DEFAULT_ICON}</span><span class="lbl">${area}</span>`;
+            thread.innerHTML = `${iconFor(area)}<span class="lbl"></span>`;
+            const [first, ...rest] = area.split(' ');
+            const lbl = thread.querySelector('.lbl');
+            if (rest.length) lbl.append(first + ' ', document.createElement('br'), rest.join(' '));
+            else lbl.textContent = area;
             interestsCt.appendChild(thread);
         });
     }
@@ -99,23 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('#profile-image').forEach(img => { img.src = profile.image; });
     }
 
-    // Renders a mix of paragraph strings and inline media items ({ image, alt } or { code, file }).
-    // `code` is pre-highlighted HTML (one string per line), shown in an editor-style block.
+    // Renders a mix of paragraph strings and figures ({ image, alt }). A figure shows its alt text as a caption.
     function renderRichText(items) {
         if (!items) return '';
         return items.map(item => {
-            if (item && typeof item === 'object' && item.code) {
-                const lines = [].concat(item.code).map((l, i) =>
-                    `<span class="ln">${i + 1}</span><span class="src">${l}</span>`).join('\n');
-                return `<figure class="code-block">
-                    <figcaption><span class="dots"><i></i><i></i><i></i></span>${item.file || ''}</figcaption>
-                    <pre><code>${lines}</code></pre></figure>`;
-            }
-            if (item && typeof item === 'object' && item.quote) {
-                return `<blockquote class="bio-quote"><p>${item.quote}</p><span class="by">${item.by || ''}</span></blockquote>`;
-            }
             if (item && typeof item === 'object' && item.image) {
-                return `<img src="${item.image}" alt="${item.alt || ''}" class="bio-media" loading="lazy">`;
+                const alt = item.alt || '';
+                return `<figure class="bio-figure"><img src="${item.image}" alt="" loading="lazy">${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`;
             }
             return `<p>${item}</p>`;
         }).join('');
@@ -132,6 +141,22 @@ document.addEventListener('DOMContentLoaded', () => {
             ul.appendChild(li);
         });
         ct.appendChild(ul);
+    }
+
+    // An organisation's mark for the right end of a header row: its logo, or (when showName is set and no
+    // logo file is configured) its name. With a url the mark is a link to that department / lab site.
+    function orgMark(org, url, showName) {
+        if (!org) return '';
+        const inner = org.logo
+            ? `<img class="org-logo" src="${org.logo}" alt="${org.name}" decoding="async"
+                    onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'org-name',textContent:this.alt}))">`
+            : (showName ? `<span class="org-name">${org.name}</span>` : '');
+        if (!inner) return '';
+        const cls = org.logo ? 'org-mark' : 'org-mark org-mark-text';
+        if (!url) return `<div class="${cls}">${inner}</div>`;
+        let host = url;
+        try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) {}
+        return `<a class="${cls}" href="${url}" target="_blank" rel="noopener" title="${host}">${inner}</a>`;
     }
 
     function renderEducation(eduList) {
@@ -154,12 +179,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
+            const org = (data.organizations || {})[edu.org];
             item.innerHTML = `
                 <span class="when">${edu.period}</span>
-                <strong>${edu.degree}</strong>
-                <em>${edu.institution}</em>
-                ${edu.grade ? `<span class="grade">${edu.grade}</span>` : ''}
-                ${cwHTML ? `<dl class="edu-courses"><dt style="color:var(--muted);font-size:12px;margin-bottom:4px;">Key Coursework</dt>${cwHTML}</dl>` : ''}
+                <div class="edu-head">
+                    <div class="edu-main">
+                        <strong>${edu.degree}</strong>
+                        <em>${edu.institution}</em>
+                        ${edu.grade ? `<span class="grade">${edu.grade}</span>` : ''}
+                    </div>
+                    ${orgMark(org, edu.url, false)}
+                </div>
+                ${cwHTML ? `<dl class="edu-courses"><dt class="edu-courses-label" style="color:var(--muted);margin-bottom:4px;">Key Coursework</dt>${cwHTML}</dl>` : ''}
             `;
             ct.appendChild(item);
         });
@@ -168,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderExperienceSection(type, list, _unused) {
         const ct = document.getElementById(`experience-${type}`);
         if (!ct || !list) return;
+        const orgs = data.organizations || {};
         list.forEach(exp => {
             const item = document.createElement('div');
             item.className = 'item';
@@ -188,17 +220,35 @@ document.addEventListener('DOMContentLoaded', () => {
                 roles = `<div style="margin:10px 0 0 18px;">${exp.roles.map(r => `
                     <div style="margin-bottom:10px;">
                         <span class="when">${r.period}</span>
-                        <strong style="font-size:14.5px;">${r.title}</strong>
-                        ${r.team ? `<br><em style="font-size:13.5px;">${r.team}</em>` : ''}
-                        ${r.description ? `<p style="margin:4px 0 0;font-size:14px;">${r.description}</p>` : ''}
+                        <strong class="sub-title">${r.title}</strong>
+                        ${r.team ? `<em class="meta">${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.team}</a>` : r.team}</em>` : ''}
+                        ${r.description ? `<p style="margin:4px 0 0;">${r.description}</p>` : ''}
                     </div>
                 `).join('')}</div>`;
             }
 
+            // The organisation is shown at the right end of the header row (its logo, or its name until a
+            // logo file is set), so it is dropped from the title text: "Robotics Lab — IIT Gandhinagar"
+            // reads "Robotics Lab" with the IIT Gandhinagar mark on the right.
+            const org = orgs[exp.org];
+            let title = exp.title;
+            let mark = '';
+            if (org) {
+                const suffix = ' — ' + org.name;
+                if (title.endsWith(suffix)) title = title.slice(0, -suffix.length);
+                else if (title === org.name) title = '';
+                mark = orgMark(org, exp.url, true);
+            }
+
             item.innerHTML = `
-                <span class="when">${exp.period}</span>
-                <strong>${exp.title}</strong>
-                ${meta.length ? `<br><em style="font-size:14px;">${meta.join(' · ')}</em>` : ''}
+                <div class="item-head">
+                    <div class="item-main">
+                        <span class="when">${exp.period}</span>
+                        ${title ? `<strong>${title}</strong>` : ''}
+                        ${meta.length ? `<em class="meta">${meta.join(' · ')}</em>` : ''}
+                    </div>
+                    ${mark}
+                </div>
                 ${desc}
                 ${roles}
             `;
@@ -222,23 +272,52 @@ document.addEventListener('DOMContentLoaded', () => {
         ct.appendChild(block);
     }
 
+    // Each publication reads as a plain bibliography entry:
+    //   title (heading) → authors → compact metadata → abstract (only if the data has one) → text links.
+    // Only information already in data/publications.js is shown. The link is named after where it
+    // points (e.g. "arXiv", "DOI"); optional pdf / doi / code / project fields are listed if present.
     function renderPublications(pubs) {
         const ct = document.getElementById('publications-list');
         if (!ct) return;
+
+        const HOSTS = { 'arxiv.org': 'arXiv', 'doi.org': 'DOI', 'techrxiv.org': 'TechRxiv', 'mdpi.com': 'MDPI' };
+        const hostLabel = url => {
+            try {
+                const host = new URL(url).hostname.replace(/^www\./, '');
+                return HOSTS[host] || host;
+            } catch (e) { return 'Link'; }
+        };
+        const resources = pub => {
+            const list = [];
+            if (pub.link) list.push({ label: hostLabel(pub.link), url: pub.link });
+            [['pdf', 'PDF'], ['doi', 'DOI'], ['code', 'Code'], ['project', 'Project Page']].forEach(([key, label]) => {
+                if (pub[key] && pub[key] !== pub.link) list.push({ label, url: pub[key] });
+            });
+            return list;
+        };
+
         const ol = document.createElement('ol');
         ol.className = 'pub-list';
+        ol.setAttribute('role', 'list');
         pubs.forEach(pub => {
             const li = document.createElement('li');
             li.className = 'pub-item';
-            // Bold the author "Kunal Kumar Sahoo"
+            // Subtly emphasise the author "Kunal Kumar Sahoo"
             const authors = pub.authors.replace(/Kunal Kumar Sahoo/g, '<strong>Kunal Kumar Sahoo</strong>');
-            const titleTag = pub.link
-                ? `<a href="${pub.link}" target="_blank">${pub.title}</a>`
-                : `<span>${pub.title}</span>`;
-            li.innerHTML = `<div class="pub-body">
-                ${titleTag}. ${authors}.
-                ${pub.venue ? `<span class="pub-venue"><em>${pub.venue}</em>.</span>` : ''}
-            </div>`;
+            const title = pub.link
+                ? `<a href="${pub.link}" target="_blank" rel="noopener">${pub.title}</a>`
+                : pub.title;
+            const meta = (pub.type || pub.venue)
+                ? `<div class="pub-meta">${pub.type ? `<span class="pub-type">${pub.type}</span>` : ''}${pub.venue ? `<span class="pub-venue">${pub.venue}</span>` : ''}</div>`
+                : '';
+            const abstract = pub.abstract || pub.description;
+            const links = resources(pub)
+                .map(r => `<a href="${r.url}" target="_blank" rel="noopener">${r.label}</a>`).join('');
+            li.innerHTML = `<h3 class="pub-title">${title}</h3>
+                <div class="pub-authors">${authors}</div>
+                ${meta}
+                ${abstract ? `<p class="pub-abstract">${abstract}</p>` : ''}
+                ${links ? `<div class="pub-links">${links}</div>` : ''}`;
             ol.appendChild(li);
         });
         ct.appendChild(ol);

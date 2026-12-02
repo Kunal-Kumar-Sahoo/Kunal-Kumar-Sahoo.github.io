@@ -3,6 +3,7 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
         {
             "degree": "Ph.D. in Artificial Intelligence",
             "institution": "Indian Institute of Technology Delhi",
+            "org": "iitd",
             "period": "2025 — Present",
             "status": "Ongoing",
             "grade": "CGPA: 9.067/10",
@@ -15,6 +16,7 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
         {
             "degree": "B.Tech. in Computer Engineering",
             "institution": "Pandit Deendayal Energy University, Gandhinagar",
+            "org": "pdeu",
             "period": "2021 — 2025",
             "grade": "CGPA: 9.70/10",
             "coursework": {
@@ -28,6 +30,7 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
         {
             "degree": "Higher Secondary Education",
             "institution": "Kendriya Vidyalaya No. 1, Gandhinagar",
+            "org": "kvs",
             "period": "2021",
             "grade": "94.8%",
             "coursework": "Physics, Mathematics, Chemistry, Computer Science, English"
@@ -35,6 +38,7 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
         {
             "degree": "Secondary Education",
             "institution": "Kendriya Vidyalaya No. 1, Gandhinagar",
+            "org": "kvs",
             "period": "2019",
             "grade": "94.6%",
             "coursework": "Mathematics, Science, Social Sciences, English, Sanskrit"
