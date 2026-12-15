@@ -6,11 +6,11 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
             "org": "iitd",
             "period": "2025 — Present",
             "status": "Ongoing",
-            "grade": "CGPA: 9.067/10",
+            "grade": "CGPA: 9.182/10",
             "coursework": {
                 "Mathematics": "Mathematical Foundations for MINDS",
-                "Learning": "Reinforcement Learning",
-                "Applications": "Principles of Autonomous Systems, Deep Generative Models"
+                "Learning": "Reinforcement Learning, Deep Learning, Deep Generative Models,",
+                "Applications": "Principles of Autonomous Systems, Control Theory"
             }
         },
         {
