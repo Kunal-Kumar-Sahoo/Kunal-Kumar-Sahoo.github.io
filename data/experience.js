@@ -131,17 +131,13 @@ window.portfolioData = Object.assign(window.portfolioData || {}, {
                 "roles": [
                     {
                         "title": "AIL7025: Introduction to Artificial Intelligence",
-                        "team": "Yardi School of Artificial Intelligence, IIT Delhi",
-                        "url": "https://scai.iitd.ac.in/",
-                        "period": "Sem-1 2026-27",
-                        "description": "Assisting Prof. Rohan Paul with tutorials, grading, and student support for the introductory AI course."
+                        "faculty": { "name": "Prof. Rohan Paul", "link": "https://www.cse.iitd.ac.in/~rohanpaul/" },
+                        "period": "Sem-1 2026-27"
                     },
                     {
                         "title": "APL405: Machine Learning for Mechanics",
-                        "team": "Dept. of Applied Mechanics, IIT Delhi",
-                        "url": "https://am.iitd.ac.in/",
-                        "period": "Sem-2 2025-26",
-                        "description": "Assisting Prof. Arpit Agrawal with tutorials, grading, and student support for the course."
+                        "faculty": { "name": "Prof. Arpit Agrawal", "link": "https://am.iitd.ac.in/faculty" },
+                        "period": "Sem-2 2025-26"
                     }
                 ]
             }
