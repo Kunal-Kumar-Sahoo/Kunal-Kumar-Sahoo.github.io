@@ -81,7 +81,7 @@ nav a[aria-current]{color:var(--accent);font-weight:var(--w-strong);}
 
 /* Entry titles: ONE style for every entry heading on every page: publication, project and talk titles,
    experience roles and labs, education degrees. Change it here and they all change together. */
-.pub-title,.media-row .body h3,.item .item-main > strong,.edu-item .edu-main > strong{
+.pub-title,.media-row .body h3,.item .item-main > strong{
   display:block;font-size:var(--fs-h3);font-weight:var(--w-heading);line-height:var(--lh-heading);
   letter-spacing:var(--track-heading);color:var(--ink);text-wrap:balance;}
 
@@ -118,21 +118,14 @@ footer .copy{margin-left:auto;color:#9aa0aa;font-size:var(--fs-caption);}
 .news-list .ncontent{color:var(--body);}
 
 /* Bio (right column) */
-.bio p{margin:0 0 1em;color:var(--body);}
 /* "Hello, World!" opening line: body size, C-syntax colours (light-theme palette) */
 .hello{display:block;margin-bottom:.35em;text-align:left;}
 .tk-fn{color:#795e26;} .tk-p{color:var(--ink);} .tk-str{color:#a31515;} .tk-esc{color:#e50000;}
-.bio-figure{margin:1.5em 0 1.7em;}
-.bio-figure img{display:block;width:100%;height:auto;border-radius:10px;background:var(--chip-bg);}
-.bio-main{position:relative;}
-.bio-main::before{content:"";position:absolute;left:-28px;top:0;bottom:0;border-left:1px solid var(--line);}
-.bio-figure figcaption{margin-top:8px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--muted);text-align:center;}
+.figure{margin:1.5em 0 1.7em;}
+.figure img{display:block;width:100%;height:auto;border-radius:10px;background:var(--chip-bg);}
+.figure figcaption{margin-top:8px;font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--muted);text-align:center;}
 
 /* Skills — plain text */
-.skills-block{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);}
-.skills-block .skill-cat{margin-bottom:14px;font-size:var(--fs-small);line-height:var(--lh-small);}
-.skills-block .skill-cat strong{color:var(--ink);font-weight:var(--w-strong);display:inline;}
-.skills-block .skill-cat span{color:var(--muted);}
 
 /* ── Items (experience, education, pubs, projects, talks) ────── */
 .item{margin:0 0 28px;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--body);}
@@ -172,16 +165,13 @@ a.org-mark:hover .org-name{color:var(--accent);}
 .media-row .body .when{display:block;margin-bottom:6px;}
 
 /* ── Education hover card ────────────────────────────────────── */
-.edu-item{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line);
-  font-size:var(--fs-small);line-height:var(--lh-small);}
-.edu-item:last-child{border-bottom:none;}
-.edu-item .when{display:block;margin-bottom:4px;}
-.edu-item em{display:block;font-size:var(--fs-small);color:var(--muted);margin:2px 0 4px;font-style:normal;}
-.edu-item .grade{font-size:var(--fs-caption);color:var(--muted);}
-.edu-head{display:flex;justify-content:space-between;align-items:stretch;gap:12px;}
-.edu-main{flex:1;min-width:0;}
-.edu-head .org-mark{--mark-w:56px;max-height:56px;margin-top:5px;}   /* top edge level with the title's letters, below the date */
-.edu-head .org-logo{object-position:right top;}   /* top edge level with the date line, right edge on the column edge */
+/* Experience details are open only while the entry is hovered, tapped or focused (see revealOnHover) */
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .35s ease;}
+.reveal>div{min-height:0;overflow:hidden;}
+.item.open>.reveal{grid-template-rows:1fr;opacity:1;}
+.item.instant>.reveal{transition:none;}
+.item{overflow-anchor:none;}   /* the script does its own scroll correction */
+@media print{.reveal{grid-template-rows:1fr;opacity:1;}}
 .edu-courses{max-height:0;overflow:hidden;transition:max-height .35s ease,opacity .35s ease;
   opacity:0;font-size:var(--fs-small);line-height:var(--lh-small);color:var(--body);margin-top:0;}
 .edu-item:hover .edu-courses,.edu-item:focus-within .edu-courses{max-height:1000px;opacity:1;margin-top:10px;}
@@ -215,9 +205,6 @@ a.org-mark:hover .org-name{color:var(--accent);}
   nav{justify-content:flex-start;}
   .threads-top{align-self:flex-start;margin:0;}
   .grid{grid-template-columns:1fr;}
-  .bio-main{order:-1;}
-  .bio-main::before{display:none;}
-  .bio-side{margin-top:44px;}
   .photo{max-width:200px;margin-bottom:20px;}
   footer{gap:8px;}
   footer .copy{margin-left:0;}
@@ -225,7 +212,6 @@ a.org-mark:hover .org-name{color:var(--accent);}
   .media-row .thumb{width:100%;}
   .item-head{gap:16px;min-height:56px;}
   .org-mark{--mark-w:64px;max-height:64px;}
-  .edu-head .org-mark{--mark-w:48px;max-height:48px;}
 }
 /* Phones: the five themes are ALWAYS one row and share the full screen width equally (the row bleeds
    through the 16px page padding; labels are centred in their cells so no text reaches the edge).

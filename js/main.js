@@ -98,7 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('experience-research')) renderExperienceSection('research', data.experience.research, false);
     if (document.getElementById('experience-industry')) renderExperienceSection('industry', data.experience.industry, false);
     if (document.getElementById('experience-voluntary')) renderExperienceSection('voluntary', data.experience.voluntary, false);
-    if (document.getElementById('home-meta')) renderSkills(data.skills);
     if (document.getElementById('publications-list')) renderPublications(data.publications);
     if (document.getElementById('projects-grid')) renderProjects(data.projects);
     if (document.getElementById('talks-grid')) renderTalks(data.talks);
@@ -112,9 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const heroBio = document.getElementById('hero-bio');
         if (heroBio) heroBio.innerHTML = renderRichText(profile.about_home);
 
-        const bioFull = document.getElementById('bio-full');
-        if (bioFull) bioFull.innerHTML = renderRichText(profile.bio);
-
         document.querySelectorAll('#profile-image').forEach(img => { img.src = profile.image; });
     }
 
@@ -124,7 +120,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return items.map(item => {
             if (item && typeof item === 'object' && item.image) {
                 const alt = item.alt || '';
-                return `<figure class="bio-figure"><img src="${item.image}" alt="" loading="lazy">${alt ? `<figcaption>${alt}</figcaption>` : ''}</figure>`;
+                const caption = item.caption || '';
+                return `<figure class="figure"><img src="${item.image}" alt="${alt}" loading="lazy">${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
             }
             return `<p>${item}</p>`;
         }).join('');
@@ -164,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!ct) return;
         eduList.forEach(edu => {
             const item = document.createElement('div');
-            item.className = 'edu-item';
+            item.className = 'item edu-item';
             item.setAttribute('tabindex', '0');
 
             // Build coursework HTML
@@ -181,12 +178,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const org = (data.organizations || {})[edu.org];
             item.innerHTML = `
-                <span class="when">${edu.period}</span>
-                <div class="edu-head">
-                    <div class="edu-main">
+                <div class="item-head">
+                    <div class="item-main">
+                        <span class="when">${edu.period}</span>
                         <strong>${edu.degree}</strong>
-                        <em>${edu.institution}</em>
-                        ${edu.grade ? `<span class="grade">${edu.grade}</span>` : ''}
+                        <em class="meta">${[edu.institution, edu.grade].filter(Boolean).join(' · ')}</em>
                     </div>
                     ${orgMark(org, edu.url, false)}
                 </div>
@@ -196,10 +192,47 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Details are open only while the entry is hovered (mouse) or focused (tap, keyboard).
+    function revealOnHover(item) {
+        item.setAttribute('tabindex', '0');
+        const open = () => { item.style.marginBottom = ''; item.classList.add('open'); };
+        // Closing an entry that the pointer or focus left downwards would drag the entries below up and
+        // away, so in that case it closes at once and the scroll position absorbs the lost height.
+        const close = keepBelowStill => {
+            if (!item.classList.contains('open')) return;
+            if (!keepBelowStill) { item.classList.remove('open'); return; }
+            const before = item.getBoundingClientRect().bottom;
+            item.classList.add('instant');
+            item.classList.remove('open');
+            window.scrollBy({ top: item.getBoundingClientRect().bottom - before, behavior: 'instant' });
+            // Near the top of the page there may be nothing to scroll back: hold the rest as blank space.
+            const left = before - item.getBoundingClientRect().bottom;
+            if (left > 1) item.style.marginBottom = `${parseFloat(getComputedStyle(item).marginBottom) + left}px`;
+            item.classList.remove('instant');
+        };
+        item.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') open(); });
+        item.addEventListener('pointerleave', e => {
+            if (e.pointerType === 'touch') return;
+            close(e.clientY >= item.getBoundingClientRect().bottom - 1);
+            if (item.contains(document.activeElement)) document.activeElement.blur();
+        });
+        item.addEventListener('focusin', open);
+        item.addEventListener('focusout', e => {
+            const next = e.relatedTarget;
+            if (item.contains(next) || item.matches(':hover')) return;
+            close(!!next && !!(item.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING));
+        });
+    }
+
     function renderExperienceSection(type, list, _unused) {
         const ct = document.getElementById(`experience-${type}`);
         if (!ct || !list) return;
         const orgs = data.organizations || {};
+        // That blank space is released once the pointer leaves the list upwards or sideways.
+        ct.addEventListener('pointerleave', e => {
+            if (e.clientY >= ct.getBoundingClientRect().bottom - 1) return;
+            ct.querySelectorAll('.item').forEach(i => { i.style.marginBottom = ''; });
+        });
         list.forEach(exp => {
             const item = document.createElement('div');
             item.className = 'item';
@@ -222,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="when">${r.period}</span>
                         <strong class="sub-title">${r.title}</strong>
                         ${r.team ? `<em class="meta">${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.team}</a>` : r.team}</em>` : ''}
+                        ${r.faculty ? `<em class="meta"><a href="${r.faculty.link}" target="_blank" rel="noopener">${r.faculty.name}</a></em>` : ''}
                         ${r.description ? `<p style="margin:4px 0 0;">${r.description}</p>` : ''}
                     </div>
                 `).join('')}</div>`;
@@ -249,28 +283,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     ${mark}
                 </div>
-                ${desc}
+                ${desc ? `<div class="reveal"><div>${desc}</div></div>` : ''}
                 ${roles}
             `;
+            if (desc) revealOnHover(item);
             ct.appendChild(item);
         });
     }
 
-    function renderSkills(skills) {
-        const ct = document.getElementById('home-meta');
-        if (!ct) return;
-        const block = document.createElement('div');
-        block.className = 'skills-block';
-        for (const [cat, items] of Object.entries(skills)) {
-            const catName = cat.replace(/_/g, ' ');
-            const names = items.map(s => s.name).join(', ');
-            const row = document.createElement('div');
-            row.className = 'skill-cat';
-            row.innerHTML = `<strong>${catName}:</strong> <span>${names}</span>`;
-            block.appendChild(row);
-        }
-        ct.appendChild(block);
-    }
 
     // Each publication reads as a plain bibliography entry:
     //   title (heading) → authors → compact metadata → abstract (only if the data has one) → text links.
