@@ -1,6 +1,12 @@
 window.portfolioData = Object.assign(window.portfolioData || {}, {
     "talks": [
         {
+            "title": "One Operator to Rule Them All",
+            "desc": "The talk is about the Operator Language Model (OLM), a world model for PDEs in which the \"action\" is an operator latent that stands for the governing equation. One model covers 30 PDE families, so you don't need a separate network for each equation. It is trained JEPA-style, and an optional classical-solver refinement (rOLM) takes the error from a median of 1.9% in-distribution down to about 10⁻⁸. The same model also reads equations from text, works from sparse data, tracks equations that change in time, and handles real data. On mouse-brain CSF flow it reaches 30.5% error in 4.2 minutes, where a PINN reaches 25.6% in 38.6 hours. The talk covers the idea from scratch, then the architecture, results and limits. It comes in a full version of about 83 minutes and a cut version of about 60.",
+            "img": "media/olm.png",
+            "date": "December 2026"
+        },
+        {
             "title": "Don't Stream Your Tokens Into A Servo — DevFest Noida 2026, Noida",
             "desc": "A position talk on why VLMs and VLAs generalize to open-set tasks yet still fall short as robots, covering important gaps and a <b>jugaads</b> for each.",
             "img": "media/IMG_7105.JPG",
